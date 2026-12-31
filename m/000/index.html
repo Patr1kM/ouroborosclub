@@ -107,8 +107,9 @@ h1{font:500 clamp(2.8rem,8vw,5.4rem)/1 var(--display);text-wrap:balance}
 
 <header class="hero">
   <div class="wrap">
-    <!-- Uses logo.png beside this file, or one folder up. With neither, no logo is shown. -->
-    <img class="logo" src="logo.png" alt="" onerror="if(!this.dataset.up){this.dataset.up=1;this.src='../logo.png'}else{this.remove()}">
+    <!-- The logo is logo.png at the top level of the repo, two folders above this page (m/000/).
+         If it isn't there, the page looks one folder up, then beside this file, then shows no logo. -->
+    <img class="logo" src="../../logo.png" alt="" data-next="../logo.png logo.png" onerror="var n=this.dataset.next.split(' ').filter(Boolean),s=n.shift();this.dataset.next=n.join(' ');if(s)this.src=s;else this.remove()">
     <h1>The Ouroboros Club</h1>
     <p class="caps" lang="la">Qui Potest, Surgat</p>
     <div class="line"></div>
